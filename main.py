@@ -5,22 +5,25 @@ from langchain.agents import create_agent
 from langchain.tools import tool
 from langchain_core.messages import HumanMessage
 from langchain_openai import ChatOpenAI
+from tavily import TavilyClient
+
+tavily = TavilyClient()
 
 @tool
-def check_weather_in_egypt(city) -> str:
+def search(query) -> str:
     """
-    Tool to query weather in egypt
+    Tool to search over the internet
     Args:
-        city: city to search for 
+        query: query to search for 
     Returns:
         The search result
     """
-    print("search cities.. ", city)
-    return "warm"
+    print(query)
+    return tavily.search(query)
 
 
 llm = ChatOpenAI(model="gpt-6.1-terra")
-tools = [check_weather_in_egypt]
+tools = [search]
 agent = create_agent(model=llm, tools=tools)
 
 def main():
