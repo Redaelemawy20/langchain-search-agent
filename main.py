@@ -5,25 +5,26 @@ from langchain.agents import create_agent
 from langchain.tools import tool
 from langchain_core.messages import HumanMessage
 from langchain_openai import ChatOpenAI
-from tavily import TavilyClient
+# from tavily import TavilyClient
+from langchain_tavily import TavilySearch
 
-tavily = TavilyClient()
+# tavily = TavilyClient()
 
-@tool
-def search(query) -> str:
-    """
-    Tool to search over the internet
-    Args:
-        query: query to search for 
-    Returns:
-        The search result
-    """
-    print(query)
-    return tavily.search(query)
+# @tool
+# def search(query) -> str:
+    # """
+    # Tool to search over the internet
+    # Args:
+    #     query: query to search for 
+    # Returns:
+    #     The search result
+    # """
+    # print(query)
+    # return tavily.search(query)
 
 
 llm = ChatOpenAI(model="gpt-6.1-terra")
-tools = [search]
+tools = [TavilySearch()]
 agent = create_agent(model=llm, tools=tools)
 
 def main():
